@@ -34,7 +34,7 @@ public class Livro {
     @Column(name = "preco", precision = 12)
     private BigDecimal preco;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_autor")
     private Autor autor;
 
