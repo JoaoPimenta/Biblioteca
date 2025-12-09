@@ -6,6 +6,7 @@ import com.github.joaopimenta.Biblioteca.model.Livro;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -100,6 +101,15 @@ class TestAutorRepository {
 
         repository.save(autor);
         livroRepository.saveAll(autor.getLivros());
+    }
+
+    @Test
+    void listarLivrosAutor(){
+        var id = UUID.fromString("9fffbce8-fa1a-4e38-8842-dbb741b8f1ce");
+        var autor = repository.findById(id).get();
+        List<Livro> livrosLista = livroRepository.findByAutor(autor);
+        autor.setLivros(livrosLista);
+        autor.getLivros().forEach(System.out::println);
     }
 
 }

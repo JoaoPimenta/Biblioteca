@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @SpringBootTest
@@ -90,6 +91,25 @@ class TestLivroRepository {
         System.out.println(livro.getTitulo());
         System.out.println("Autor: ");
         System.out.println(livro.getAutor().getNome());
+    }
+
+    @Test
+    void buscarPorTituloTest(){
+        List<Livro> lista = repository.findByTitulo("Memórias do subsolo");
+        lista.forEach(System.out::println);
+    }
+
+    @Test
+    void buscarPorIsbnTest(){
+        List<Livro> lista = repository.findByIsbn("8582852479");
+        lista.forEach(System.out::println);
+    }
+
+    @Test
+    void buscarPorTituloEPrecoTest(){
+        var preco = BigDecimal.valueOf(99);
+        List<Livro> lista = repository.findByTituloAndPreco("Crime e castigo", preco);
+        lista.forEach(System.out::println);
     }
 
 }
